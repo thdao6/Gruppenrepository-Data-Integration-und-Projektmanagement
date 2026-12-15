@@ -6,5 +6,5 @@ Teammitglieder:
 * [Beyza Koc](https://github.com/beyzakbc) - 11555683
 * [The Ha Dao](https://github.com/thdao6) - 11523510
   
-Forschungsfrage: "Wie hat KI sich die Arbeitlosigkeit in Deutschland beeinflüsst?"  
+Forschungsfrage: "Wie hat KI die Arbeitslosigkeit in Deutschland beeinflusst?"  
 * In welchen Sektoren steigt die Beschäftigungsquote parellel zur KI Nutzung?  
