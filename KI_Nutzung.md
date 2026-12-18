@@ -1,0 +1,2 @@
+KI unterstützte bei der Recherche zu OECD-, Eurostat- und BA-Datenquellen, beim Erstellen und Anpassen von Python-Scrapern, bei der Umrechnung monatlicher Eurostat-Daten in Jahresdurchschnitte sowie beim Zusammenführen und Prüfen der OECD- und Eurostat-Daten. Außerdem half sie bei der Dokumentation und Interpretation der Ergebnisse. Die Daten stammen aus den jeweiligen Quellen und wurden nicht von der KI erzeugt.  
+KI Modell: GitHub Copilot (Auto-Modus)
