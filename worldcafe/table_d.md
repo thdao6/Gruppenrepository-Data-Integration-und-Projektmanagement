@@ -12,4 +12,4 @@ Davon haben 98 Zeilen keine Werte aus beiden Quellen gleichzeitig. Das liegt dar
 Für einen zuverlässigen Join würde ich einen expliziten Ländercode-Crosswalk verwenden: Eurostat verwendet hier meist zweistellige Codes,
 OECD dreistellige, z. B. DE ↔ DEU. Danach würde ich die Treffer, nicht zugeordneten Länder und Aggregate wie EU27/OECD getrennt ausweisen.  
 ### 4. What else had to be aligned: units, time zones, granularity?
-die datensätze haven verschiedene messwerte: jährlich und monatlich.  Deshalb müssen monatliche werte zu jährlich umgewandlet werden (durchschnittlich).
+die datensätze haven verschiedene messwerte: jährlich und monatlich.  Deshalb müssen monatliche werte zu jährlich umgewandelt werden (durchschnittlich).
