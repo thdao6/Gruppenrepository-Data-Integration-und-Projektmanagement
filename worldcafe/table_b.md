@@ -2,7 +2,7 @@
   • **Eurostat:** Es werden keine API-Aufrufe gemacht. Das Skript lädt das HTML eines Artikels und liest dessen 3 Tabellen aus. Sie decken 5 angezeigte Monate ab: Januar 2025, Oktober bis Dezember 2025 und Januar 2026. Eurostat hat zwar eine öffentliche Daten-API, aber dieses Skript nutzt sie nicht.
 • **OECD:** Es wird 1 SDMX-API-Anfrage gestellt, das Diagramm wird nicht gescrapt. Die Anfrage filtert den IKT-Datensatz zu Unternehmen auf `G14_B` (Indikator), `PT_ENT` (Anteil in % der Unternehmen), `ACTIVITY=_T` (alle Wirtschaftszweige zusammen) und `SIZE_CLASS=S_GE10` (Unternehmen ab 10 Beschäftigten).
 
-### 2. How polite is each run? Wie höflich ist jeder Durchlauf?
+### 2. Wie rücksichtsvoll sind die Scraper bei jedem Durchlauf?
 • **Eurostat:** Normalerweise 2 HTTP-Anfragen: eine für die robots.txt und eine für den Artikel. Das Skript schickt einen aussagekräftigen User-Agent mit, prüft die robots.txt und hat ein Timeout von 45 Sekunden. Eine Pause gibt es nicht, weil nur eine einzelne Seite abgerufen wird.
 • **OECD:** 1 HTTP-Anfrage mit aussagekräftigem User-Agent und einem Timeout von 60 Sekunden. Die robots.txt wird nicht geprüft, und es gibt keine Pause. Pro Durchlauf ist es nur ein API-Aufruf.
 
