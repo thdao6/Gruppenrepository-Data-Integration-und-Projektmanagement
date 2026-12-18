@@ -34,6 +34,8 @@
 │                                               │ überliefert wurden                                                                            │
 └───────────────────────────────────────────────┴───────────────────────
 ```
+Die integrierte Datei hat 243 Datenzeilen und 27 Spalten. Der Zeitraum ist 2020 bis 2025 einschließlich.
+
 ### 2. Could someone use it with nothing but your README and data dictionary?
 Ein Data Dictionary wurde erstellt und befindet sich in dem Repository. Das Data Dictionary beschreibt die integrierte Datei: Bedeutung und Einheiten aller Spalten, was jede Zeile darstellt, die Zuordnungsstatus (match_status), Datenquellen sowie Berechnung und Umgang mit fehlenden Werten
 
