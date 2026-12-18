@@ -264,3 +264,11 @@ Disallow: /eures/main.jsp
 # Eurostat language deprecation (French and German removal)
 Disallow: /eurostat/fr/
 Disallow: /eurostat/de/
+
+Kommentar:
+Die robots.txt der Europäischen Kommission (ec.europa.eu) erlaubt Webcrawlern grundsätzlich den Zugriff auf die Website, sperrt jedoch bestimmte Verzeichnisse und Funktionen.
+- User-agent: Baiduspider: Bestimmte Bereiche, darunter /eurostat/tgm/ und /europeaid/prag/, sind gesperrt.
+- User-agent: Twitterbot: Bestimmte Bereiche werden ausdrücklich freigegeben.
+- User-agent: *: Für alle anderen bzw. allgemeinen Crawler gelten bestimmte Crawl-Einschränkungen.
+- Disallow: Sperrt unter anderem Archive, Suchfunktionen, Login-Bereiche, Verwaltungsfunktionen und bestimmte Eurostat-Datenbereiche.
+- Allow: Gibt bestimmte Verzeichnisse ausdrücklich frei, beispielsweise /digital-single-market/
