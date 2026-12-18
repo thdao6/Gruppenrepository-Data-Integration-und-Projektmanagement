@@ -10,7 +10,7 @@
 
 ## Table A · Sources and licences
 - Feedback we got: Eurostat, OECD und BA-Statistik dürfen mit Quellenangabe weiterverwendet werden → Datensatz unter CC BY 4.0, BA-Daten nicht kommerziell; Lizenztexte im Repo (README Punkt 3, Quellen.md)
-- Ideas from other teams: meist DL-DE 2.0 oder CC BY 4.0; bei gescrapten Daten Lizenz prüfen und nur öffentliche Spalten nutzen; nicht veröffentlichbare Daten machen den ganzen Datensatz nicht veröffentlichbar
+- Ideas from other teams: Bei Quellen ohne offene Lizenz beim Betreiber um Erlaubnis fragen, durch Nachfragen kann man eventuell sogar an mehr Daten gelangen; bei gescrapten Daten erst die Nutzungsbedingungen prüfen und nur öffentliche Spalten verwenden; Daten, die man nicht veröffentlichen darf, nur intern nutzen und nur eigene Auswertungen veröffentlichen; Lizenz jeder Quelle direkt im Respository festhalten.
 
 ## Table B · Web scraping
 - Feedback we got: Eurostat prüft zuerst die robots.txt, OECD per API; wenige Anfragen, Timeout bis 60 s; Abbruch bei fehlendem Titel, fehlenden Tabellen oder leeren Daten
