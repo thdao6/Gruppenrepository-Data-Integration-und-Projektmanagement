@@ -1,0 +1,1 @@
+Der Eurostat-Scraper lädt über die öffentliche API (une_rt_m) saisonbereinigte monatliche Arbeitslosigkeitsdaten von Januar 2020 bis Dezember 2025 herunter. Er wählt sechs Kennzahlen aus, ergänzt Länder- und Statusangaben, sortiert die Beobachtungen und speichert sie als CSV. Die aktuelle Datei enthält 15.888 Beobachtungen.
