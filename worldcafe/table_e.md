@@ -35,6 +35,7 @@
 └───────────────────────────────────────────────┴───────────────────────
 ```
 ### 2. Could someone use it with nothing but your README and data dictionary?
+Ein Data Dictionary wurde erstellt und befindet sich in dem Repository. Das Data Dictionary beschreibt die integrierte Datei: Bedeutung und Einheiten aller Spalten, was jede Zeile darstellt, die Zuordnungsstatus (match_status), Datenquellen sowie Berechnung und Umgang mit fehlenden Werten
 
 ### 3. Under which licence do you publish it, and do your sources allow that?
 Unter der MIT Lizenzen werden die Ergebnisse publiziert, unter folgende Bedigungen:  
@@ -45,4 +46,10 @@ Unter der MIT Lizenzen werden die Ergebnisse publiziert, unter folgende Bedigung
 5. Keine geschützten Logos oder Marken ohne Erlaubnis verwenden.
    
 ### 4. Which of your research questions can it answer, and where are its limits?
+
+* Der Datensatz bedeckt nur die Zeitspanne von 2020 - 2025
+* Der OECD-Indikator misst den Anteil von Unternehmen ab zehn Beschäftigten, die KI einsetzen. Er misst weder die Intensität noch die Art des Einsatzes oder dessen Folgen.
+* Arbeitslosigkeit und KI-Nutzung werden auch von anderen Faktoren beeinflusst, etwa Konjunktur, Branche, Bildung und Politik. Diese Daten allein kontrollieren solche Einflüsse nicht.
+
+
 
