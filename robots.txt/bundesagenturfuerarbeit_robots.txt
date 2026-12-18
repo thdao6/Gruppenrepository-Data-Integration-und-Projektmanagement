@@ -1,0 +1,13 @@
+User-agent: *
+Disallow:
+Allow: /
+
+Sitemap: https://www.arbeitsagentur.de/sitemap-portal.xml
+Sitemap: https://www.arbeitsagentur.de/vor-ort/sitemap-lp.xml
+Sitemap: https://www.arbeitsagentur.de/int/sitemap.xml
+
+
+Kommentar: 
+Die robots.txt der Bundesagentur für Arbeit erlaubt grundsätzlich allen Webcrawlern (User-agent: *), die gesamte Website zu durchsuchen.
+- Disallow: Keine Bereiche sind gesperrt.
+- Allow: / Die gesamte Website ist zum Crawlen freigegeben.
