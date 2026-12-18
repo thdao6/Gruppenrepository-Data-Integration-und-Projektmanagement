@@ -8,3 +8,4 @@ Teammitglieder:
   
 Forschungsfrage: "Wie hat KI die Arbeitslosigkeit in Deutschland beeinflusst?"  
 * In welchen Sektoren steigt die Beschäftigungsquote parellel zur KI Nutzung?  
+* Gibt es eine Korrelation zwischen KI-Nutzung in Unternehmen und  die Arbeitlosenquote in Deutschland/ Europa?
