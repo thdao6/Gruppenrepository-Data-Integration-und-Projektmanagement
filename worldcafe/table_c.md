@@ -1,22 +1,28 @@
 ### 1. What was the biggest surprise in your raw data?  
-no surprises
+Die größte Überraschung war die Datenlücke für 2022: Obwohl beide Datensätze den Zeitraum 2020–2025 abdecken, enthält die OECD-Datei für 2022 nur drei Beobachtungen – für Australien, Korea und Neuseeland. Da diese Gebiete in der Eurostat-Datei keine passenden Gegenstücke haben, gibt es für 2022 keinen einzigen gemeinsamen Gebiet-Jahr-Wert. Das ist eine Lücke der Quelldaten, kein Fehler beim Zusammenführen.
 
 ### 2. Which rows did not match, and why not?
-Eurostat — eurostat_unemployment_from_2020.csv
+Es wurden 98 Gebiet-Jahr-Zeilen nicht zwischen beiden Quellen gematcht. Sie sind trotzdem in der integrierten Datei enthalten:
+```
+┌────────┬────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────┐
+│ Zeilen │ Was passt nicht?                                           │ Grund                                                                   │
+├────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
+│     42 │ Gebiet ist zuordenbar, aber der OECD-Wert fehlt für dieses │ Lücken in der OECD-Jahresabdeckung                                      │
+│        │ Jahr                                                       │                                                                         │
+├────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
+│     29 │ Eurostat-Gebiete ohne OECD-Gegenstück                      │ BA, CY, IS, MK und MT kommen nicht im OECD-Datensatz vor                │
+├────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
+│     16 │ OECD-Gebiete ohne Eurostat-Gegenstück                      │ AUS, BRA, CAN, COL, ISR, KOR, NZL sowie das OECD-Aggregat fehlen bei    │
+│        │                                                            │ Eurostat                                                                │
+├────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
+│      6 │ Eurostat-Aggregat EA21                                     │ Kein entsprechendes OECD-Aggregat                                       │
+├────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
+│      5 │ OECD-Aggregat OECD                                         │ Kein entsprechendes Eurostat-Aggregat                                   │
+└────────┴────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────┘
+```
+Besonders auffällig ist 2022: Die OECD hat nur drei Beobachtungen, für Australien, Korea und Neuseeland; für diese Gebiete gibt es in diesem Datensatz keine passenden Eurostat-Zeilen. Daher gibt es für 2022 keine gemeinsame Gebiet-Jahr-Zeile.  
 
-• 18,062 rows covering 82 months (2020-01 through 2026-10) and 38 geographies. Every value parses as a number.
-• Coverage is uneven: the UK has only 9 of 82 months; Bosnia and Herzegovina (BA) has 69. Against a complete month-by-geography grid for each measure, 90–96 observations are absent per measure. Some other geographies are missing one month. These are absent records, not blank CSV values; the file alone can’t establish whether each absence is expected.
-• Status codes are present on 20 rows (b: 14, d: 6); the status field is blank on the other 18,042. Blank status means no status flag was supplied, not a missing unemployment value.
-• Values look numerically plausible for their units: rates are 1.7–44.7% depending on measure; unemployed-person counts are 2–23,041 thousand.
-
-OECD — oecd_data.csv
-
-• 136 rows for 40 geographies (38 countries plus EU27 and OECD aggregates), covering 2020–2024. Every OBS_VALUE parses as a number.
-• A full 40-geography × 5-year grid would have 200 combinations; 64 have no row. The largest gap is 2022: only 3 of 40 combinations appear (Australia, Korea, and New Zealand). Counts by year: 2020 33, 2021 35, 2022 3, 2023 34, 2024 31. This 2022 gap is worth investigating against OECD metadata; a missing row may be unavailable data, not a scraper error.
-• OBS_STATUS contains codes A (97), B (35), and D (4); these are status flags, not malformed numeric values. OBS_STATUS_2 is blank on 135 of 136 rows.
-• If Türkiye appears garbled in a PowerShell display, that is a console encoding issue: the CSV is UTF-8 with a BOM, and the label is correctly stored.
-
-So the main concern is coverage, especially the OECD 2022 gap and the Eurostat UK/Bosnia-and-Herzegovina gaps—not unreadable or malformed observation values.
+Die Gründe stehen auch im Integrationsbericht unter „Status der integrierten Zeilen“ und in den Abschnitten zu Gebieten ohne Gegenstück.
 
 ### 3. Which rows did you remove, and why? Where is that written down?  
 Keine Zeilen wurden entfernt, weil sie nicht zu beiden Quellen passten. Die Integration behielt Gebiet-Jahr-Kombinationen aus beiden Dateien bei; deshalb sind auch die 98 nicht gemeinsam gematchten Zeilen enthalten und durch match_status gekennzeichnet.  
