@@ -28,3 +28,8 @@ Die Gründe stehen auch im Integrationsbericht unter „Status der integrierten 
 Keine Zeilen wurden entfernt, weil sie nicht zu beiden Quellen passten. Die Integration behielt Gebiet-Jahr-Kombinationen aus beiden Dateien bei; deshalb sind auch die 98 nicht gemeinsam gematchten Zeilen enthalten und durch match_status gekennzeichnet.  
 
 Der Zeitraum wurde auf 2020–2025 begrenzt; die Quelldateien enthielten bereits Daten für diesen Zeitraum. Die Vorgehensweise steht in data_dictionary_oecd_eurostat_integrated.md unter Dataset overview. Die konkreten Zuordnungsstatus und Abweichungen sind in oecd_eurostat_integration_report.md dokumentiert.
+
+### 4. Which rule would stop your notebook if next month’s data were broken?
+Der Eurostat-Jahresumrechner stoppt bei fehlenden Pflichtspalten, ungültigem Monatsformat oder nicht numerischen bzw. unendlichen Werten.
+
+Eine fehlende Monatsbeobachtung stoppt ihn aber nicht: Er berechnet den Durchschnitt aus den vorhandenen Monaten und vermerkt deren Anzahl. Eine Regel, die eine Mindestzahl an Monaten verlangt oder fehlende Monate als Fehler behandelt, ist derzeit nicht eingebaut
