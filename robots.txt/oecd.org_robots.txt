@@ -12,3 +12,13 @@ User-agent: Spacecat/1.0
 Allow: /
 
 Sitemap: https://www.oecd.org/sitemap.xml
+
+Kommentar:
+Die robots.txt der OECD erlaubt grundsätzlich das Crawlen der Website, schränkt jedoch den Zugriff auf bestimmte Verzeichnisse ein.
+- User-agent: *: Gilt für alle Webcrawler.
+- Disallow: Die Verzeichnisse /content/dam/oecd/ und /adobe/dynamicmedia/deliver/ sind für allgemeine Crawler gesperrt.
+- Twitterbot: Hat Zugriff auf die gesamte Website.
+- Googlebot: Hat ebenfalls Zugriff auf die gesamte Website.
+- Spacecat/1.0: Darf die gesamte Website crawlen.
+- Sitemap: Verweist auf die Sitemap mit den URLs der Website.
+Fazit: Die OECD erlaubt grundsätzlich das Crawlen ihrer Website. Zwei bestimmte Verzeichnisse sind für allgemeine Scraper gesperrt, während Twitterbot, Googlebot und Spacecat ausdrücklich vollständigen Zugriff erhalten.
