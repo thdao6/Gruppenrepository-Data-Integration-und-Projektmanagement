@@ -1,0 +1,1 @@
+Der OECD-Scraper lädt die ausgewählten Unternehmensdaten über die öffentliche OECD-SDMX-API, statt die Webseite auszulesen. Er erfasst den Zeitraum 2020–2025 und speichert Werte, Länder, Jahre und Statusangaben als CSV. Die CSV stimmt für alle 166 Beobachtungen mit der Excel-Datei überein.
