@@ -29,7 +29,7 @@ Keine Zeilen wurden entfernt, weil sie nicht zu beiden Quellen passten. Die Inte
 
 Der Zeitraum wurde auf 2020–2025 begrenzt; die Quelldateien enthielten bereits Daten für diesen Zeitraum. Die Vorgehensweise steht in data_dictionary_oecd_eurostat_integrated.md unter Dataset overview. Die konkreten Zuordnungsstatus und Abweichungen sind in oecd_eurostat_integration_report.md dokumentiert.
 
-### 4. Which rule would stop your notebook if next month’s data were broken? 
+### 4. Which rule would stop your notebook if next month’s data were broken? 4. Welche Regel würde Ihr Notebook anhalten, wenn die Daten des nächsten Monats fehlerhaft wären?
 Der Eurostat-Jahresumrechner stoppt bei fehlenden Pflichtspalten, ungültigem Monatsformat oder nicht numerischen bzw. unendlichen Werten.
 
 Eine fehlende Monatsbeobachtung stoppt ihn aber nicht: Er berechnet den Durchschnitt aus den vorhandenen Monaten und vermerkt deren Anzahl. Eine Regel, die eine Mindestzahl an Monaten verlangt oder fehlende Monate als Fehler behandelt, ist derzeit nicht eingebaut
