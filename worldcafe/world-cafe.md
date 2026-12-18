@@ -1,4 +1,4 @@
-# World Café
+# World Café - Team 7 - 18.12.2026
 
 ## Who sat where
 | Member | Round 1 | Round 2 | Round 3 |
@@ -13,16 +13,16 @@
 - Ideas from other teams: Bei Quellen ohne offene Lizenz beim Betreiber um Erlaubnis fragen, durch Nachfragen kann man eventuell sogar an mehr Daten gelangen; bei gescrapten Daten erst die Nutzungsbedingungen prüfen und nur öffentliche Spalten verwenden; Daten, die man nicht veröffentlichen darf, nur intern nutzen und nur eigene Auswertungen veröffentlichen; Lizenz jeder Quelle direkt im Respository festhalten.
 
 ## Table B · Web scraping
-- Feedback we got: Eurostat prüft zuerst die robots.txt, OECD per API; wenige Anfragen, Timeout bis 60 s; Abbruch bei fehlendem Titel, fehlenden Tabellen oder leeren Daten
-- Ideas from other teams: robots.txt beachten und Pausen einbauen; 3 Wiederholungsversuche mit wachsenden Pausen; eigene Fehlermeldungen („Hat sich die Seite geändert?“); Stopp bei geänderter Tabellenanzahl; bei Scraping-Verbot Daten nicht veröffentlichen
+- Feedback we got: Hinterfragt wurde, ob unsere API-Abrufe (Eurostat, OECD.. noch als Scraping zählen; positiv war, dass unsere Abrufe sparsam sind (wenige Anfragen, robots.txt-Prüfung, Timeout) und bei Fehlern sofort abbrechen, statt still falsche Daten zu speichern
+- Ideas from other teams: Manche Teams hatten keine Sicherheitsmaßnahmen, andere nutzten Cache oder Retry.
 
 ## Table C · Cleaning
-- Feedback we got: 2022 fehlen die KI-Daten schon in der Quelle, die Lücke entsteht nicht beim Zusammenführen
-- Ideas from other teams: fehlende Werte leer lassen und kennzeichnen statt 0 eintragen; Ausfälle markieren statt löschen; Text in Zahlen umwandeln; unterschiedliche Spaltennamen angleichen; Bereinigungsregeln in einer Markdown-Datei festhalten
+- Feedback we got: Unsere größte Überraschung war die Lücke 2022: Die OECD liefert für 2022 nur 3 von 40 Länderwerten (auch Deutschland fehlt), die Lücke liegt also schon in der Quelle und entsteht nicht beim Zusammenführen; Rückmeldung war, diese Lücke nicht aufzufüllen, sondern offen zu kennzeichnen und zu dokumentieren
+- Ideas from other teams: fehlende Werte leer lassen und kennzeichnen statt 0 einzutragen; Ausfälle markieren statt löschen; Zahlen, die als Text vorliegen, in Zahlen umwandeln; unterschiedliche Spaltennamen in älteren Daten angleichen; alle Bereinigungsregeln in einer Markdown-Datei festhalten, damit die Schritte nachvollziehbar sind
 
 ## Table D · Integration
-- Feedback we got: Schlüssel = Gebietscode + Jahr (bei Eurostat erst mit Kennzahl eindeutig); 243 Zeilen, keine doppelten Schlüssel; 98 Zeilen ohne Werte aus beiden Quellen
-- Ideas from other teams: `validate="one_to_one"` und `assert is_unique` nutzen; Match-Rate mit `indicator=True` prüfen; über Codes statt Namen verbinden; Einheiten, Stichtage und Basisjahre angleichen
+- Feedback we got: Nachgefragt wurde vor allem, warum 98 unserer 243 Zeilen nicht aus beiden Quellen Werte haben; Hinweis war, dass Ländercodes und -namen zwischen Eurostat und OECD übereinstimmen müssen und sich das mit einfacher Aufbereitung lösen lässt; außerdem, dass mehrere Werte zum gleichen Land und Jahr (bei Eurostat mehrere Kennzahlen) vor dem Join aggregiert oder getrennt werden müssen
+- Ideas from other teams: Joins mit `validate="one_to_one"` absichern, damit der Code bei doppelten Schlüsseln abbricht; Match-Rate mit `indicator=True` prüfen und nicht gematchte Zeilen vor dem Export anzeigen lassen; Zahlen, die als Text vorliegen, vor dem Join umwandeln; Einheiten und Basisjahre angleichen
 
 ## Table E · Dataset
 - Feedback we got: KI-Nutzung und Arbeitsmarkt in Deutschland aus mehreren Quellen, README mit Data Dictionary
