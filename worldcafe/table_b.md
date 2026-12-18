@@ -1,13 +1,28 @@
-### 1. Why fetch the data this way?  
-   • Eurostat: Makes 0 API calls. It fetches the article HTML and extracts its 3 tables, covering 5 displayed months: Jan 2025, Oct–Dec 2025, and Jan 2026. A public Eurostat data API exists, but this script doesn’t use it.  
-   • OECD: Makes 1 SDMX API request; it doesn’t scrape the chart. The request filters the businesses ICT dataset to G14_B, PT_ENT, ACTIVITY=_T, and SIZE_CLASS=S_GE10.
-### 2. How polite is each run?  
-   • Eurostat: Normally 2 HTTP requests—one for robots.txt, one for the article—with a descriptive User-Agent, a robots check, and a 45-second timeout. No delay; it’s a single-page fetch.
-   • OECD: 1 HTTP request, descriptive User-Agent, 60-second timeout. No robots check and no delay. It’s one API call per run.
-### 3. What detects a bad run?  
-   • Eurostat: Errors if it can’t find an article title, any matching tables, at least two header rows in a parsed table, or any extracted records. The tested run wrote 1,029 rows and 11 columns. It does not require exactly 3 tables or verify the expected months/row counts. The generated CSV also treated 3 distinct “Data not available” footnote strings as geography values.
-   • OECD: Errors on invalid URL parameters, HTTP/network failures, invalid JSON, missing response structure, empty observations, or mismatched/invalid dimension indexes. The tested run wrote 136 observations and 20 columns. It only requires a non-empty result; it doesn’t verify expected country/month coverage or check that observation values are valid.
-### 4. Will it collect the same data next month?  
-   • Eurostat: Its default URL is the fixed article 3-04032026-ap; rerunning it fetches that same release, not a new one. Its parser also depends on the article’s current HTML/table layout.
-   • OECD: Its default URL encodes a fixed 2020–2024 time window. Rerunning can capture revisions to that period, but won’t include 2025 or later unless the URL’s time range is updated. Its dimension order is hard-coded for this dataset.
-   • Both: Write to a fixed default filename, so a successful rerun overwrites the previous CSV; neither keeps dated snapshots.
+### 1. Why fetch the data this way? Warum habt ihr die Daten auf diese Weise abgerufen?
+  • **Eurostat:** Es werden keine API-Aufrufe gemacht. Das Skript lädt das HTML eines Artikels und liest dessen 3 Tabellen aus. Sie decken 5 angezeigte Monate ab: Januar 2025, Oktober bis Dezember 2025 und Januar 2026. Eurostat hat zwar eine öffentliche Daten-API, aber dieses Skript nutzt sie nicht.
+• **OECD:** Es wird 1 SDMX-API-Anfrage gestellt, das Diagramm wird nicht gescrapt. Die Anfrage filtert den IKT-Datensatz zu Unternehmen auf `G14_B` (Indikator), `PT_ENT` (Anteil in % der Unternehmen), `ACTIVITY=_T` (alle Wirtschaftszweige zusammen) und `SIZE_CLASS=S_GE10` (Unternehmen ab 10 Beschäftigten).
+
+### 2. How polite is each run? Wie höflich ist jeder Durchlauf?
+• **Eurostat:** Normalerweise 2 HTTP-Anfragen: eine für die robots.txt und eine für den Artikel. Das Skript schickt einen aussagekräftigen User-Agent mit, prüft die robots.txt und hat ein Timeout von 45 Sekunden. Eine Pause gibt es nicht, weil nur eine einzelne Seite abgerufen wird.
+• **OECD:** 1 HTTP-Anfrage mit aussagekräftigem User-Agent und einem Timeout von 60 Sekunden. Die robots.txt wird nicht geprüft, und es gibt keine Pause. Pro Durchlauf ist es nur ein API-Aufruf.
+
+### 3. What detects a bad run? Was erkennt einen fehlerhaften Durchlauf?
+• **Eurostat:** Das Skript bricht mit einem Fehler ab, wenn es eines dieser Dinge nicht findet:
+  - einen Artikeltitel
+  - passende Tabellen
+  - mindestens zwei Kopfzeilen in einer eingelesenen Tabelle
+  - überhaupt Datensätze
+  Der Testlauf hat 1.029 Zeilen und 11 Spalten geschrieben. Das Skript verlangt aber nicht genau 3 Tabellen und prüft weder die erwarteten Monate noch die erwartete Zeilenzahl. Außerdem hat die erzeugte CSV drei verschiedene Fußnoten-Texte („Data not available“) fälschlich als Länder bzw. Regionen übernommen.
+
+• **OECD:** Das Skript bricht mit einem Fehler ab bei:
+  - ungültigen URL-Parametern
+  - HTTP- oder Netzwerkfehlern
+  - ungültigem JSON
+  - fehlender Antwortstruktur
+  - leeren Beobachtungen
+  - nicht passenden oder ungültigen Dimensions-Indizes
+  Der Testlauf hat 136 Beobachtungen und 20 Spalten geschrieben. Verlangt wird nur, dass das Ergebnis nicht leer ist. Das Skript prüft weder, ob die erwarteten Länder und Monate vorhanden sind, noch, ob die Werte selbst gültig sind.
+### 4. Will it collect the same data next month? Wird es nächsten Monat dieselben Daten sammeln?
+• **Eurostat:** Die Standard-URL zeigt fest auf den Artikel 3-04032026-ap. Ein neuer Lauf holt also wieder dieselbe Veröffentlichung und keine neue. Außerdem hängt der Parser vom aktuellen HTML- und Tabellenaufbau des Artikels ab. Ändert Eurostat die Seite, bricht er.
+• **OECD:** Die Standard-URL hat einen festen Zeitraum von 2020 bis 2024. Ein neuer Lauf kann nachträgliche Korrekturen (Revisionen) für diesen Zeitraum erfassen. 2025 und später kommen aber erst dazu, wenn jemand den Zeitraum in der URL anpasst. Die Reihenfolge der Dimensionen ist für genau diesen Datensatz fest im Code eingetragen.
+• **Beide:** Sie schreiben immer in denselben festen Dateinamen. Ein erfolgreicher neuer Lauf überschreibt also die vorherige CSV. Keines der beiden Skripte speichert datierte Versionen (Snapshots).
