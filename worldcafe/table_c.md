@@ -1,4 +1,4 @@
-### 1.What was the biggest surprise in your raw data?  
+### 1. What was the biggest surprise in your raw data?  
 no surprises
 
 ### 2. Which rows did not match, and why not?
@@ -19,4 +19,6 @@ OECD — oecd_data.csv
 So the main concern is coverage, especially the OECD 2022 gap and the Eurostat UK/Bosnia-and-Herzegovina gaps—not unreadable or malformed observation values.
 
 ### 3. Which rows did you remove, and why? Where is that written down?  
-no rows are removed
+Keine Zeilen wurden entfernt, weil sie nicht zu beiden Quellen passten. Die Integration behielt Gebiet-Jahr-Kombinationen aus beiden Dateien bei; deshalb sind auch die 98 nicht gemeinsam gematchten Zeilen enthalten und durch match_status gekennzeichnet.  
+
+Der Zeitraum wurde auf 2020–2025 begrenzt; die Quelldateien enthielten bereits Daten für diesen Zeitraum. Die Vorgehensweise steht in data_dictionary_oecd_eurostat_integrated.md unter Dataset overview. Die konkreten Zuordnungsstatus und Abweichungen sind in oecd_eurostat_integration_report.md dokumentiert.
