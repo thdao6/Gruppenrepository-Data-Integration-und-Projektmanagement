@@ -37,4 +37,12 @@
 ### 2. Could someone use it with nothing but your README and data dictionary?
 
 ### 3. Under which licence do you publish it, and do your sources allow that?
+Unter der MIT Lizenzen werden die Ergebnisse publiziert, unter folgende Bedigungen:  
+1. Originalquelle und Urheber nennen.
+2. Lizenzbedingungen angeben.
+3. Änderungen und Bearbeitungen kennzeichnen.
+4. Einschränkungen für Drittanbieter-Daten beachten.
+5. Keine geschützten Logos oder Marken ohne Erlaubnis verwenden.
+   
 ### 4. Which of your research questions can it answer, and where are its limits?
+
