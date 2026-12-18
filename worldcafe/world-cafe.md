@@ -9,7 +9,7 @@
 | Mirace | C       | B       | A       |
 
 ## Table A · Sources and licences
-- Feedback we got: Eurostat, OECD und BA-Statistik dürfen mit Quellenangabe weiterverwendet werden → Datensatz unter CC BY 4.0, BA-Daten nicht kommerziell; Lizenztexte im Repo (README Punkt 3, Quellen.md)
+- Feedback we got: Positiv war, dass wir Quellen ohne Einschränkungen bei der Veröffentlichung verwendet haben (Eurostat, OECD, BA-Statistik), so können wir unseren Datensatz ohne Lizenzprobleme veröffentlichen.
 - Ideas from other teams: Bei Quellen ohne offene Lizenz beim Betreiber um Erlaubnis fragen, durch Nachfragen kann man eventuell sogar an mehr Daten gelangen; bei gescrapten Daten erst die Nutzungsbedingungen prüfen und nur öffentliche Spalten verwenden; Daten, die man nicht veröffentlichen darf, nur intern nutzen und nur eigene Auswertungen veröffentlichen; Lizenz jeder Quelle direkt im Respository festhalten.
 
 ## Table B · Web scraping
