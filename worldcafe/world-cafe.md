@@ -25,17 +25,18 @@
 - Ideas from other teams: Joins mit `validate="one_to_one"` absichern, damit der Code bei doppelten Schlüsseln abbricht; Match-Rate mit `indicator=True` prüfen und nicht gematchte Zeilen vor dem Export anzeigen lassen; Zahlen, die als Text vorliegen, vor dem Join umwandeln; Einheiten und Basisjahre angleichen
 
 ## Table E · Dataset
-- Feedback we got: KI-Nutzung und Arbeitsmarkt in Deutschland aus mehreren Quellen, README mit Data Dictionary
-- Ideas from other teams: README auf Englisch; Veröffentlichung auf Zenodo (DOI, zitierbar); dokumentieren, wie man den Datensatz neu erzeugt und erweitert
+- Feedback we got: Unser Datensatz ist gut dokumentiert; die Ordnerstruktur im Repository könnte aber übersichtlicher sein.
+- Ideas from other teams: Datensatz öffentlich zugänglich machen und das README eventl. auf Englisch schreiben, damit er für möglichst viele nutzbar ist.
 
 ## Harvest
-- Patterns: offene Quellen plus ein Scraper, fehlende Werte markieren statt löschen, Schlüssel meist Jahr (+ Gebiet) · solutions: `validate=` und `assert` beim Zusammenführen, Wiederholungsversuche mit Pausen und klare Fehlermeldungen im Scraper · open questions: Wie stark verzerrt die fehlende KI-Erhebung 2022 die Zeitreihe? Wie gehen wir mit dem Bruch durch den neuen EU-Unternehmensbegriff ab 2025 um?
+- Patterns: Jedes Team hat seine Rohdaten inzwischen zusammen, und fast alle sind auf einem ähnlichen Stand, sodass bald die Analyse beginnen kann; Lizenzen waren dabei eines der Probleme, offene Quellen sparen Aufwand.
+- Solutions: bei Betreibern nachfragen, Cache und Retry beim Abruf, Joins mit `validate=` absichern, fehlende Werte kennzeichnen statt löschen. 
+ Open questions: Wie stark verzerrt die Lücke 2022 unsere Auswertung, und reichen sechs Jahre (2020–2025) für eine belastbare Aussage?
 
 ## Next steps
-- [ ] #12 Check robots.txt first
-- [ ] Wiederholungsversuche mit wachsenden Pausen in die Scraper einbauen
-- [ ] Eurostat über die offizielle API statt per Artikel-Scraping abrufen
-- [ ] Wertebereich prüfen (KI-Anteil 0–100 %, Datensatz nicht leer)
-- [ ] `validate=` beim Zusammenführen ergänzen
-- [ ] Rohdaten mit Datum speichern statt die CSV zu überschreiben
-- [ ] README auf Englisch übersetzen und Datensatz auf Zenodo veröffentlichen
+Repository vom persönlichen Account lösen: alle Teammitglieder als Collaborators mit Schreibrechten eintragen
+Pipeline vervollständigen: alle Skripte vom Abruf bis zum fertigen Datensatz ins Repo legen
+Repository ordnen und strukturieren
+Datensatz finalisieren und online veröffentlichen in betracht ziehen
+Dokumentation abschließen (README, Quellen, Lizenzen, Data Dictionary)
+Analyse planen: Forschungsfrage schärfen und Methoden festlegen
